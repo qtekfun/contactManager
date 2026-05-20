@@ -2,12 +2,77 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ContactFlow</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Single-page UI implemented in Phase 7 -->
-  <h1>ContactFlow</h1>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <h1>ContactFlow</h1>
+      <p>Clean, review, and export your contacts in one flow.</p>
+    </header>
+
+    <section id="view-import" class="view active">
+      <h2>1. Import .vcf Files</h2>
+      <div id="dropzone" class="dropzone">
+        <p>Drag and drop .vcf files here</p>
+        <p class="muted">or</p>
+        <input id="file-input" type="file" accept=".vcf" multiple />
+      </div>
+      <ul id="file-list" class="file-list"></ul>
+      <div class="actions">
+        <button id="start-btn" class="btn primary" disabled>Start</button>
+      </div>
+      <p id="import-status" class="status"></p>
+    </section>
+
+    <section id="view-review" class="view">
+      <h2>2. Review Potential Duplicates</h2>
+      <div id="progress-wrap" class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-text">0 of 0 reviewed</span>
+          <span id="score-badge" class="badge">Score: -</span>
+        </div>
+        <div class="progress-bar"><span id="progress-fill"></span></div>
+      </div>
+
+      <div class="compare-grid">
+        <article class="card">
+          <h3>Contact A</h3>
+          <div id="contact-a"></div>
+        </article>
+        <article class="card">
+          <h3>Contact B</h3>
+          <div id="contact-b"></div>
+        </article>
+      </div>
+
+      <div class="actions actions-wrap">
+        <button data-action="merge" class="btn primary">Merge</button>
+        <button data-action="keep_both" class="btn">Keep both</button>
+        <button data-action="keep_a" class="btn">Keep A</button>
+        <button data-action="keep_b" class="btn">Keep B</button>
+        <button data-action="skip" class="btn ghost">Skip</button>
+      </div>
+      <p id="review-status" class="status"></p>
+    </section>
+
+    <section id="view-export" class="view">
+      <h2>3. Export</h2>
+      <div id="summary" class="summary"></div>
+      <div class="actions">
+        <button id="download-btn" class="btn primary">Download .vcf</button>
+        <button id="log-btn" class="btn">View merge log</button>
+      </div>
+      <pre id="log-viewer" class="log-viewer hidden"></pre>
+      <p id="export-status" class="status"></p>
+    </section>
+  </main>
+
   <script src="app.js"></script>
 </body>
 </html>

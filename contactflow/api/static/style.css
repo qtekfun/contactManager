@@ -1,1 +1,272 @@
-/* ContactFlow styles — implemented in Phase 7 */
+:root {
+	--bg: #f7f4ec;
+	--ink: #1b1f24;
+	--muted: #6f756d;
+	--panel: #fffdf7;
+	--line: #d7cfbe;
+	--accent: #007a5a;
+	--accent-2: #ef9b2d;
+	--danger: #a72e2e;
+	--shadow: 0 20px 45px rgba(12, 22, 20, 0.12);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
+	color: var(--ink);
+	background: radial-gradient(circle at 15% 20%, #f0e7d4 0%, var(--bg) 40%),
+		radial-gradient(circle at 80% 10%, #d8ece5 0%, transparent 35%),
+		linear-gradient(140deg, #f7f4ec 0%, #f5efe3 100%);
+}
+
+.bg-shape {
+	position: fixed;
+	z-index: 0;
+	pointer-events: none;
+	filter: blur(2px);
+	opacity: 0.45;
+}
+
+.bg-shape-1 {
+	width: 320px;
+	height: 320px;
+	border-radius: 55% 45% 40% 60%;
+	background: #b6d8c7;
+	left: -110px;
+	top: -80px;
+}
+
+.bg-shape-2 {
+	width: 380px;
+	height: 380px;
+	border-radius: 40% 60% 65% 35%;
+	background: #f4c98b;
+	right: -130px;
+	bottom: -110px;
+}
+
+.app-shell {
+	position: relative;
+	z-index: 1;
+	max-width: 1040px;
+	margin: 28px auto;
+	padding: 24px;
+}
+
+.topbar h1 {
+	margin: 0;
+	font-size: clamp(2rem, 5vw, 3.2rem);
+	letter-spacing: 0.02em;
+}
+
+.topbar p {
+	margin: 8px 0 0;
+	color: var(--muted);
+}
+
+.view {
+	display: none;
+	margin-top: 18px;
+	padding: 20px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--panel);
+	box-shadow: var(--shadow);
+	animation: fadein 320ms ease;
+}
+
+.view.active {
+	display: block;
+}
+
+.dropzone {
+	border: 2px dashed #9caa9d;
+	border-radius: 16px;
+	padding: 22px;
+	text-align: center;
+	background: #fbf8ee;
+	transition: border-color 220ms ease, transform 220ms ease;
+}
+
+.dropzone.dragging {
+	border-color: var(--accent);
+	transform: translateY(-1px);
+}
+
+.file-list {
+	margin: 12px 0;
+	padding-left: 18px;
+}
+
+.muted,
+.status {
+	color: var(--muted);
+}
+
+.actions {
+	margin-top: 12px;
+	display: flex;
+	gap: 10px;
+}
+
+.actions-wrap {
+	flex-wrap: wrap;
+}
+
+.btn {
+	border: 1px solid #c2c7b9;
+	background: #fcfaf3;
+	color: var(--ink);
+	padding: 10px 14px;
+	border-radius: 999px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.btn.primary {
+	border-color: transparent;
+	background: linear-gradient(135deg, #048263, #006f52);
+	color: #f3fff8;
+}
+
+.btn.ghost {
+	border-style: dashed;
+}
+
+.btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.progress-wrap {
+	margin-bottom: 14px;
+}
+
+.progress-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 8px;
+}
+
+.progress-bar {
+	width: 100%;
+	height: 11px;
+	border-radius: 999px;
+	background: #ece5d5;
+	overflow: hidden;
+}
+
+.progress-bar span {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: linear-gradient(90deg, #006a4f, #37a37f);
+	transition: width 220ms ease;
+}
+
+.badge {
+	border-radius: 999px;
+	border: 1px solid #c1cbbf;
+	padding: 4px 10px;
+	font-size: 0.85rem;
+}
+
+.badge.green {
+	background: #dbf0e7;
+	border-color: #85bda4;
+	color: #04523d;
+}
+
+.badge.amber {
+	background: #fff0d8;
+	border-color: #d4ae71;
+	color: #7d4f00;
+}
+
+.compare-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.card {
+	padding: 12px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: #fffef9;
+}
+
+.row {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 0;
+	border-bottom: 1px solid #ece6d8;
+}
+
+.row:last-child {
+	border-bottom: 0;
+}
+
+.row span {
+	color: #555f56;
+}
+
+.row strong {
+	text-align: right;
+	max-width: 72%;
+	word-break: break-word;
+}
+
+.summary {
+	border: 1px solid var(--line);
+	background: #fffef8;
+	border-radius: 14px;
+	padding: 10px 12px;
+}
+
+.log-viewer {
+	margin-top: 12px;
+	padding: 12px;
+	border-radius: 10px;
+	background: #212726;
+	color: #dce9e2;
+	max-height: 340px;
+	overflow: auto;
+}
+
+.hidden {
+	display: none;
+}
+
+@keyframes fadein {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 820px) {
+	.app-shell {
+		margin: 18px auto;
+		padding: 14px;
+	}
+
+	.compare-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.actions {
+		flex-wrap: wrap;
+	}
+}
