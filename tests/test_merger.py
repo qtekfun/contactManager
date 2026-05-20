@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from datetime import datetime
+
+from contactflow.exporter import export_log, undo_last_merge
 from contactflow.merger import get_review_queue, merge_contacts, run_auto_merge
-from contactflow.models import Contact, ContactField, DuplicatePair
+from contactflow.models import Contact, ContactField, DuplicatePair, MergeLogEntry
 
 
 def _contact(name: str = "", phones: list[str] | None = None, emails: list[str] | None = None) -> Contact:
@@ -58,3 +61,40 @@ def test_get_review_queue_filters_only_review_band():
 
 	queue = get_review_queue(pairs, auto_threshold=0.90, review_threshold=0.65)
 	assert [p.score for p in queue] == [0.80]
+
+
+def test_undo_last_merge_removes_last_log_entry_and_returns_it(tmp_path):
+	result_contact = _contact("Merged Person", ["+34600000001"], ["merged@example.com"])
+	entries = [
+		MergeLogEntry(
+			timestamp=datetime(2026, 1, 1, 12, 0, 0),
+			contact_a_id="a-1",
+			contact_b_id="b-1",
+			score=0.91,
+			result_contact=result_contact,
+			auto=True,
+		),
+		MergeLogEntry(
+			timestamp=datetime(2026, 1, 1, 12, 5, 0),
+			contact_a_id="a-2",
+			contact_b_id="b-2",
+			score=0.95,
+			result_contact=result_contact,
+			auto=True,
+		),
+	]
+
+	log_path = tmp_path / "merge_log.json"
+	export_log(entries, log_path)
+
+	popped = undo_last_merge(log_path)
+	assert popped is not None
+	assert popped.contact_a_id == "a-2"
+	assert popped.contact_b_id == "b-2"
+
+	second = undo_last_merge(log_path)
+	assert second is not None
+	assert second.contact_a_id == "a-1"
+
+	third = undo_last_merge(log_path)
+	assert third is None
