@@ -1,0 +1,11 @@
+fastapi>=0.111
+uvicorn[standard]>=0.29
+vobject>=0.9.6
+rapidfuzz>=3.9
+phonenumbers>=8.13
+pydantic>=2.7
+pandas>=2.2
+
+[dev]
+pytest>=8.0
+ruff>=0.4

@@ -1,0 +1,10 @@
+[scoring]
+auto_merge_threshold = 0.90
+review_threshold = 0.65
+
+[enrichment]
+linkedin_csv_path = ""  # absolute path to LinkedIn Connections.csv export
+
+[export]
+output_path = "contacts_clean.vcf"
+log_path = "merge_log.json"
