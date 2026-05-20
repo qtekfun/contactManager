@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contactflow"
+version = "0.1.0"
+description = "Local desktop tool to normalise, deduplicate and merge vCard contacts"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "vobject>=0.9.6",
+    "rapidfuzz>=3.9",
+    "phonenumbers>=8.13",
+    "pydantic>=2.7",
+    "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+contactflow = "contactflow.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["contactflow*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
