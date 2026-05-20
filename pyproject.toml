@@ -15,6 +15,7 @@ dependencies = [
     "phonenumbers>=8.13",
     "pydantic>=2.7",
     "pandas>=2.2",
+    "python-multipart>=0.0.9",
 ]
 
 [project.optional-dependencies]
